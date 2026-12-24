@@ -59,6 +59,8 @@ void loop() {
   digitalWrite(stepPin, LOW);
   delayMicroseconds(DelayMicro);
   delay(500);
+
+  displayCode();
 }
 
 void heaterCode(){
@@ -80,17 +82,25 @@ divisor = 0;
  if(tempCels<190){
    digitalWrite(heater, HIGH);
    Serial.println("Unterer Schwellenwert erreicht!");
-   lcd.setCursor(0, 0);
-   lcd.print(tempCels);
-   lcd.setCursor(0, 1);
-   lcd.print("Grad Celsius");
 }
  if(tempCels>210){
   digitalWrite(heater, LOW);
   Serial.println("Oberer Schwellenwert erreicht!");
-  lcd.setCursor(0, 0);
-  lcd.print(tempCels);
-  lcd.setCursor(0, 1);
-  lcd.print("Grad Celsius");
+}
+
+void displayCode() {
+
+lcd.setCursor(0, 0);
+lcd.print(tempCels);
+lcd.setCursor(0, 1);
+lcd.print("Grad Celsius");
+
+lcd.setCuror(6, 0);
+if(tempCels<190){
+lcd.print("LOW);
+} else if(tempCels>210){
+lcd.print("MID");
+} else {
+lcd.print("HIGH");
 }
 }
