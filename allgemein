@@ -92,15 +92,14 @@ void displayCode() {
 
 lcd.setCursor(0, 0);
 lcd.print(tempCels);
-lcd.setCursor(0, 1);
-lcd.print("Grad Celsius");
+lcd.setCursor(1, 0);
 
-lcd.setCuror(6, 0);
-if(tempCels<190){
-lcd.print("LOW);
-} else if(tempCels>210){
-lcd.print("MID");
-} else {
+if(tempCels<190) {
+lcd.print("LOW");
+} else if(tempCels>210) {
 lcd.print("HIGH");
 }
+
+lcd.setCuror(8, 0);
+lcd.print(RPM);
 }
